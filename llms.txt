@@ -6,11 +6,11 @@ Pick a coding client and model, inspect its configuration and try a small change
 
 ## Links
 
-- [Tool](https://modb-api.github.io/ai-coding-api-guide/)
+- [Tool](https://kit.modbapi.com/ai-coding-api-guide/)
 - [README](https://github.com/Modb-API/ai-coding-api-guide/blob/main/README.en.md)
 - [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-coding-api-guide&utm_content=llms)
-- [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html)
-- [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html)
-- [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html)
-- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)
-- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)
+- [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://guide.modbapi.com/guide-code-review.html)
+- [codex-auto-review](https://guide.modbapi.com/codex-auto-review.html)
+- [kimi-k2.7-code](https://guide.modbapi.com/kimi-k2.7-code.html)
+- [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://kit.modbapi.com/llm-sse-viewer/)
