@@ -1,5 +1,7 @@
 # AI 编程助手 · 配置指南
 
+[English](README.en.md)
+
 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 
 [打开工具](https://modb-api.github.io/ai-coding-api-guide/) · [模型选型手册](https://github.com/Modb-API/ai-model-guide) · [ModbAPI 模型与价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-coding-api-guide&utm_content=readme)
@@ -25,3 +27,9 @@ Claude Code 使用 Messages，基础地址不带 /v1。Codex 使用 Responses，
 [命令行接入](https://help.modbapi.com/integrations/cli/) · [OpenCode 接入](https://help.modbapi.com/integrations/third-party/opencode/)
 
 模型与协议按 2026-12-13 的公开目录整理，实际权限以当前分组为准。反馈问题时请附上输入条件和预期结果，移除个人数据与密钥。
+
+## 如何判断配置真正生效？
+
+先核对客户端报告的模型 ID，再用一个有明确失败用例的小任务检查结果和改动范围。
+
+[Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html) · [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html) · [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html) · [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/) · [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)

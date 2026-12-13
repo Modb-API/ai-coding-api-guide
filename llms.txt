@@ -1,0 +1,16 @@
+# AI 编程助手 · 配置指南 / Coding API setup guide
+
+> 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+
+Pick a coding client and model, inspect its configuration and try a small change with one failing test. Check the resulting diff before broadening the task.
+
+## Links
+
+- [Tool](https://modb-api.github.io/ai-coding-api-guide/)
+- [README](https://github.com/Modb-API/ai-coding-api-guide/blob/main/README.en.md)
+- [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-coding-api-guide&utm_content=llms)
+- [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html)
+- [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html)
+- [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html)
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)
