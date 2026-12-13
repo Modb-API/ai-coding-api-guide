@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f6f6f0;
+  color: #142e30;
+  margin: 0;
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+nav,
+footer,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+nav,
+footer {
+  padding: 22px 0;
+  border-bottom: 1px solid #cad7ce;
+}
+a {
+  color: #006854;
+  text-underline-offset: 4px;
+}
+nav a:first-child {
+  font-weight: 800;
+  text-decoration: none;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 19px;
+  margin: 0;
+}
+p {
+  max-width: 760px;
+  color: #48605d;
+  margin: 12px 0;
+}
+header {
+  margin: 40px 0 30px;
+}
+small {
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #007159;
+}
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 18px;
+  align-items: start;
+}
+form,
+aside,
+article {
+  border: 1px solid #d5dfd9;
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+}
+aside {
+  background: #122f30;
+  color: #eff9ef;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  padding: 10px 12px;
+  border: 1px solid #bdcfc8;
+  border-radius: 9px;
+  background: #f8faf8;
+  width: 100%;
+  margin-top: 4px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  width: auto;
+  background: #b7ee9d;
+  color: #102f28;
+  border: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+button:hover {
+  background: #cff8bb;
+}
+button:disabled {
+  opacity: 0.52;
+}
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+pre {
+  color: #dcfbe9;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 22px 0;
+}
+aside p {
+  color: #c3d6d1;
+  font-size: 14px;
+}
+article {
+  margin: 20px 0;
+}
+article p {
+  max-width: 900px;
+}
+footer {
+  border: 0;
+  font-size: 14px;
+}
+strong {
+  color: #184443;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  section {
+    grid-template-columns: 100%;
+  }
+  aside,
+  form,
+  article {
+    padding: 18px;
+  }
+  header {
+    margin: 25px 0;
+  }
+}
