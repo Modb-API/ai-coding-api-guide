@@ -2,6 +2,7 @@ const $ = (id) => document.getElementById(id);
 const client = $("client"),
   protocol = $("protocol"),
   model = $("model");
+const example = document.querySelector('a[href*="/ai-api-code-generator/"]');
 function refresh(event) {
   const option = client.selectedOptions[0];
   if (!event || event.target === client) {
@@ -10,6 +11,15 @@ function refresh(event) {
         .split("|")
         .map((name) => new Option(name, name)),
     );
+    if (!event && location.hash.length < 64) {
+      const choice = new URLSearchParams(location.hash.slice(1));
+      const selected = choice.get("protocol");
+      if (
+        choice.size === 1 &&
+        option.dataset.protocols.split("|").includes(selected)
+      )
+        protocol.value = selected;
+    }
   }
   if (!event || [client, protocol].includes(event.target)) {
     // LobeHub 2.3.11 routes the GPT-5.2+ IDs in this snapshot to Responses.
@@ -46,8 +56,16 @@ function refresh(event) {
     catalog.snapshot +
     " 快照";
   $("copy").textContent = "复制配置";
+  if (example) example.hash = "";
   try {
     $("result").textContent = recipe(client.value, model.value, protocol.value);
+    if (example) {
+      example.hash = new URLSearchParams({
+        protocol: protocol.value,
+        model: model.value,
+      }).toString();
+      example.textContent = `生成 ${protocol.value} 示例`;
+    }
     $("copy").disabled = $("save").disabled = false;
   } catch (error) {
     $("result").textContent = error.message;
