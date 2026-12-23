@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>OpenCode 配置教程：给兼容适配器注册本地模型别名 | ModbAPI Kit</title>
+    <meta
+      name="description"
+      content="此处限定 v1 的 provider、npm、options 写法。v2 文档的 providers、package 和 settings 不可混用。@ai-sdk/openai-compatible 在 /v1 后追加 /chat/completions。"
+    />
+    <link
+      rel="canonical"
+      href="https://kit.modbapi.com/ai-coding-api-guide/clients/opencode/"
+    />
+    <meta
+      property="og:url"
+      content="https://kit.modbapi.com/ai-coding-api-guide/clients/opencode/"
+    />
+    <meta
+      property="og:title"
+      content="OpenCode 配置教程：给兼容适配器注册本地模型别名"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "OpenCode 配置教程：给兼容适配器注册本地模型别名",
+        "url": "https://kit.modbapi.com/ai-coding-api-guide/clients/opencode/",
+        "description": "此处限定 v1 的 provider、npm、options 写法。v2 文档的 providers、package 和 settings 不可混用。@ai-sdk/openai-compatible 在 /v1 后追加 /chat/completions。",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css" />
+    <script
+      defer
+      src="../../links.js"
+      data-visit="ai-coding-api-guide opencode setup"
+    ></script>
+    <script defer src="../../models.js"></script>
+    <script defer src="../../recipes.js"></script>
+    <script defer src="../../app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a
+          href="https://kit.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >ModbAPI Kit</a
+        >
+        <a
+          href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >客户端配置</a
+        >
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >排错手册</a
+        >
+      </nav>
+      <header>
+        <small>MODBAPI　 /　 SETUP</small>
+        <h1>OpenCode 配置教程：给兼容适配器注册本地模型别名</h1>
+      </header>
+      <p>
+        OpenCode 1.19.6 · v1 配置 · 2026-12-23 核对 ·
+        <a href="https://opencode.ai/docs/providers/">官方资料</a> ·
+        <a href="https://opencode.ai/config.json">配置 Schema</a>
+      </p>
+      <section>
+        <form id="settings">
+          <h2>配置选项</h2>
+          <label
+            >客户端<select id="client">
+              <option
+                value="opencode"
+                data-protocols="Chat Completions"
+                data-path="项目根目录 opencode.json"
+              >
+                OpenCode
+              </option>
+            </select></label
+          ><label
+            >操作系统<select id="system">
+              <option>macOS</option>
+              <option>Windows</option>
+              <option>Linux</option>
+            </select></label
+          ><label>本例可用协议<select id="protocol"></select></label
+          ><label>目录模型<select id="model"></select></label>
+          <p id="where"></p>
+        </form>
+        <aside>
+          <div class="bar">
+            <h2>JSON 项目配置</h2>
+            <div>
+              <button id="copy">复制配置</button>
+              <button id="save">下载</button>
+            </div>
+          </div>
+          <p id="endpoint">POST /v1/chat/completions</p>
+          <pre tabindex="0" id="result" aria-live="polite">
+{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;modbapi/deepseek-v4.1-flash&quot;,
+  &quot;provider&quot;: {
+    &quot;modbapi&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;ModbAPI&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://api.modbapi.com/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:MODB_API_KEY}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;deepseek-v4.1-flash&quot;: {
+          &quot;name&quot;: &quot;deepseek-v4.1-flash&quot;
+        }
+      }
+    }
+  }
+}</pre>
+          <p>
+            只在本机受信任的客户端配置凭据。示例没有密钥，网页不写配置文件。
+          </p>
+        </aside>
+      </section>
+      <article class="steps">
+        <h2>01　配置位置与路径</h2>
+        <p><code>项目根目录 opencode.json</code></p>
+        <p>
+          此处限定 v1 的 provider、npm、options 写法。v2 文档的
+          providers、package 和 settings 不可混用。@ai-sdk/openai-compatible 在
+          /v1 后追加 /chat/completions。
+        </p>
+        <h2>02　应用前先备份</h2>
+        <p>
+          在项目配置中合并 provider.modbapi，使用 {env:MODB_API_KEY}
+          引用本机变量。model 值要有 modbapi/ 前缀，models 对象的键却只写裸 ID。
+        </p>
+        <p>
+          本页示例使用 Bearer
+          认证，界面密钥栏通常只填令牌本身。选项只覆盖上述版本与示例，<a
+            href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+            >目录</a
+          >
+          中未同时列出路径和协议的组合不提供。
+        </p>
+        <h2>03　确认结果与排错</h2>
+        <p>
+          在空项目中用 opencode debug config --pure 核对 provider 和
+          model，不分享解析输出（可能含本机凭据）。若找不到模型，先查别名和项目配置的覆盖顺序。
+        </p>
+        <p>
+          这里仅验证配置语法或字段映射，未实际调用
+          API。获得授权后再用不含隐私的“仅回复 OK”测试，预期返回
+          OK；请求可能计费。
+        </p>
+        <h2>04　恢复原配置</h2>
+        <p>移除项目级覆盖或恢复原文件；若修改过默认模型，也一并恢复。</p>
+      </article>
+      <p>
+        <a
+          href="https://kit.modbapi.com/ai-api-code-generator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >生成同协议示例</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >本地诊断错误</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-cost-calculator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >估算费用</a
+        >
+        ·
+        <a
+          href="https://guide.modbapi.com/claude-sonnet-5-6.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >Claude 模型指南</a
+        >
+      </p>
+      <footer>
+        <a
+          href="https://kit.modbapi.com/ai-coding-api-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >返回工具首页</a
+        >
+        <a
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=opencode&amp;utm_term=setup"
+          >在 ModbAPI 核对模型与定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

@@ -164,3 +164,12 @@ strong {
 .next-steps { margin: 2rem 0; border-top: 1px solid currentColor; padding-top: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
 .next-steps h2 { font-size: 1.1rem; }
 .next-steps a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #dd8637; outline-offset: 4px; }
+main, label, article, aside, pre, a { overflow-wrap: anywhere; min-width: 0; }
+pre { white-space: pre-wrap; }
+nav, footer { flex-wrap: wrap; }
+
+.steps h2:not(:first-child) {margin-top:1.4rem} .steps p {max-width:72ch} .steps code {background:#e5f5e8;padding:.12rem .25rem} #where{font-size:14px}
+h1 { text-wrap: balance; }

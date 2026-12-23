@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Cline 配置教程：分别检查 Plan 和 Act 的模型选择 | ModbAPI Kit</title>
+    <meta
+      name="description"
+      content="选择 OpenAI Compatible 而非 OpenAI Native 或 Codex 登录。Base URL 填至 /v1，API Key 在插件内设置，Model ID 用原始标识。"
+    />
+    <link
+      rel="canonical"
+      href="https://kit.modbapi.com/ai-coding-api-guide/clients/cline/"
+    />
+    <meta
+      property="og:url"
+      content="https://kit.modbapi.com/ai-coding-api-guide/clients/cline/"
+    />
+    <meta
+      property="og:title"
+      content="Cline 配置教程：分别检查 Plan 和 Act 的模型选择"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Cline 配置教程：分别检查 Plan 和 Act 的模型选择",
+        "url": "https://kit.modbapi.com/ai-coding-api-guide/clients/cline/",
+        "description": "选择 OpenAI Compatible 而非 OpenAI Native 或 Codex 登录。Base URL 填至 /v1，API Key 在插件内设置，Model ID 用原始标识。",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css" />
+    <script
+      defer
+      src="../../links.js"
+      data-visit="ai-coding-api-guide cline setup"
+    ></script>
+    <script defer src="../../models.js"></script>
+    <script defer src="../../recipes.js"></script>
+    <script defer src="../../app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a
+          href="https://kit.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >ModbAPI Kit</a
+        >
+        <a
+          href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >客户端配置</a
+        >
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >排错手册</a
+        >
+      </nav>
+      <header>
+        <small>MODBAPI　 /　 SETUP</small>
+        <h1>Cline 配置教程：分别检查 Plan 和 Act 的模型选择</h1>
+      </header>
+      <p>
+        Cline VS Code 4.1.30 · 2026-12-23 核对 ·
+        <a href="https://docs.cline.bot/provider-config/openai-compatible"
+          >官方资料</a
+        >
+        ·
+        <a
+          href="https://github.com/cline/cline/blob/v4.1.30/apps/vscode/webview-ui/src/components/settings/providers/OpenAICompatible.tsx"
+          >配置依据 1</a
+        >
+        ·
+        <a
+          href="https://github.com/cline/cline/blob/v4.1.30/sdk/packages/llms/src/providers/vendors/openai-compatible.ts"
+          >配置依据 2</a
+        >
+      </p>
+      <section>
+        <form id="settings">
+          <h2>配置选项</h2>
+          <label
+            >客户端<select id="client">
+              <option
+                value="cline"
+                data-protocols="Chat Completions"
+                data-path="VS Code → Cline → Settings → API Provider"
+              >
+                Cline
+              </option>
+            </select></label
+          ><label
+            >操作系统<select id="system">
+              <option>macOS</option>
+              <option>Windows</option>
+              <option>Linux</option>
+            </select></label
+          ><label>本例可用协议<select id="protocol"></select></label
+          ><label>目录模型<select id="model"></select></label>
+          <p id="where"></p>
+        </form>
+        <aside>
+          <div class="bar">
+            <h2>手填字段卡 · 非导入包</h2>
+            <div>
+              <button id="copy">复制配置</button>
+              <button id="save">下载</button>
+            </div>
+          </div>
+          <p id="endpoint">POST /v1/chat/completions</p>
+          <pre tabindex="0" id="result" aria-live="polite">
+{
+  &quot;baseUrl&quot;: &quot;https://api.modbapi.com/v1&quot;,
+  &quot;apiKey&quot;: &quot;&lt;MODB_API_KEY&gt;&quot;,
+  &quot;modelId&quot;: &quot;deepseek-v4.1-flash&quot;
+}</pre>
+          <p>
+            只在本机受信任的客户端配置凭据。示例没有密钥，网页不写配置文件。
+          </p>
+        </aside>
+      </section>
+      <article class="steps">
+        <h2>01　配置位置与路径</h2>
+        <p><code>VS Code → Cline → Settings → API Provider</code></p>
+        <p>
+          选择 OpenAI Compatible 而非 OpenAI Native 或 Codex 登录。Base URL 填至
+          /v1，API Key 在插件内设置，Model ID 用原始标识。
+        </p>
+        <h2>02　应用前先备份</h2>
+        <p>
+          字段卡中的 baseUrl 对应 Base URL。若分开设置 Plan / Act，先在 Plan
+          模式验证，避免切换模式后改用另一供应商。模型列表刷新可能联网，不需要在网页提供凭据。
+        </p>
+        <p>
+          本页示例使用 Bearer
+          认证，界面密钥栏通常只填令牌本身。选项只覆盖上述版本与示例，<a
+            href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+            >目录</a
+          >
+          中未同时列出路径和协议的组合不提供。
+        </p>
+        <h2>03　确认结果与排错</h2>
+        <p>
+          重开设置检查 Plan 的模型 ID；Act
+          切换后若失效，比较两侧配置。聊天成功并不能证明工具调用和文件编辑可用。
+        </p>
+        <p>
+          这里仅验证配置语法或字段映射，未实际调用
+          API。获得授权后再用不含隐私的“仅回复 OK”测试，预期返回
+          OK；请求可能计费。
+        </p>
+        <h2>04　恢复原配置</h2>
+        <p>切回原供应商并分别恢复两种模式的选择，按需移除新增凭据。</p>
+      </article>
+      <p>
+        <a
+          href="https://kit.modbapi.com/ai-api-code-generator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >生成同协议示例</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >本地诊断错误</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-cost-calculator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >估算费用</a
+        >
+        ·
+        <a
+          href="https://guide.modbapi.com/claude-sonnet-5-6.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >Claude 模型指南</a
+        >
+      </p>
+      <footer>
+        <a
+          href="https://kit.modbapi.com/ai-coding-api-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >返回工具首页</a
+        >
+        <a
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=cline&amp;utm_term=setup"
+          >在 ModbAPI 核对模型与定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

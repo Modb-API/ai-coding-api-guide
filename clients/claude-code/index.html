@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Claude Code 配置教程：用独立终端切换 Messages 网关 | ModbAPI Kit
+    </title>
+    <meta
+      name="description"
+      content="把 ANTHROPIC_BASE_URL 指向域名根，客户端补 /v1/messages。这里使用 ANTHROPIC_AUTH_TOKEN 对应的 Bearer 认证，不同时设置 ANTHROPIC_API_KEY。"
+    />
+    <link
+      rel="canonical"
+      href="https://kit.modbapi.com/ai-coding-api-guide/clients/claude-code/"
+    />
+    <meta
+      property="og:url"
+      content="https://kit.modbapi.com/ai-coding-api-guide/clients/claude-code/"
+    />
+    <meta
+      property="og:title"
+      content="Claude Code 配置教程：用独立终端切换 Messages 网关"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Claude Code 配置教程：用独立终端切换 Messages 网关",
+        "url": "https://kit.modbapi.com/ai-coding-api-guide/clients/claude-code/",
+        "description": "把 ANTHROPIC_BASE_URL 指向域名根，客户端补 /v1/messages。这里使用 ANTHROPIC_AUTH_TOKEN 对应的 Bearer 认证，不同时设置 ANTHROPIC_API_KEY。",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css" />
+    <script
+      defer
+      src="../../links.js"
+      data-visit="ai-coding-api-guide claude-code setup"
+    ></script>
+    <script defer src="../../models.js"></script>
+    <script defer src="../../recipes.js"></script>
+    <script defer src="../../app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a
+          href="https://kit.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >ModbAPI Kit</a
+        >
+        <a
+          href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >客户端配置</a
+        >
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >排错手册</a
+        >
+      </nav>
+      <header>
+        <small>MODBAPI　 /　 SETUP</small>
+        <h1>Claude Code 配置教程：用独立终端切换 Messages 网关</h1>
+      </header>
+      <p>
+        Claude Code 2.1.337 · 2026-12-23 核对 ·
+        <a href="https://code.claude.com/docs/en/llm-gateway-connect"
+          >官方资料</a
+        >
+      </p>
+      <section>
+        <form id="settings">
+          <h2>配置选项</h2>
+          <label
+            >客户端<select id="client">
+              <option
+                value="claude-code"
+                data-protocols="Messages"
+                data-path="~/.claude/settings.json"
+              >
+                Claude Code
+              </option>
+            </select></label
+          ><label
+            >操作系统<select id="system">
+              <option>macOS</option>
+              <option>Windows</option>
+              <option>Linux</option>
+            </select></label
+          ><label>本例可用协议<select id="protocol"></select></label
+          ><label>目录模型<select id="model"></select></label>
+          <p id="where"></p>
+        </form>
+        <aside>
+          <div class="bar">
+            <h2>JSON 设置片段</h2>
+            <div>
+              <button id="copy">复制配置</button>
+              <button id="save">下载</button>
+            </div>
+          </div>
+          <p id="endpoint">POST /v1/messages</p>
+          <pre tabindex="0" id="result" aria-live="polite">
+{
+  &quot;env&quot;: {
+    &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://api.modbapi.com&quot;,
+    &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;&lt;MODB_API_KEY&gt;&quot;
+  },
+  &quot;model&quot;: &quot;claude-sonnet-5-6&quot;
+}</pre>
+          <p>
+            只在本机受信任的客户端配置凭据。示例没有密钥，网页不写配置文件。
+          </p>
+        </aside>
+      </section>
+      <article class="steps">
+        <h2>01　配置位置与路径</h2>
+        <p><code>~/.claude/settings.json</code></p>
+        <p>
+          把 ANTHROPIC_BASE_URL 指向域名根，客户端补 /v1/messages。这里使用
+          ANTHROPIC_AUTH_TOKEN 对应的 Bearer 认证，不同时设置
+          ANTHROPIC_API_KEY。
+        </p>
+        <h2>02　应用前先备份</h2>
+        <p>
+          JSON 展示用户级设置结构。不要把密钥写进仓库；删掉示例中的 AUTH_TOKEN
+          占位字段，在当前进程用秘密管理器注入同名环境变量。Windows
+          原生版需先按官方要求准备 Git Bash；WSL 请按 Linux 配置。
+        </p>
+        <p>
+          本页示例使用 Bearer
+          认证，界面密钥栏通常只填令牌本身。选项只覆盖上述版本与示例，<a
+            href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+            >目录</a
+          >
+          中未同时列出路径和协议的组合不提供。
+        </p>
+        <h2>03　确认结果与排错</h2>
+        <p>
+          在新会话中用 /status
+          核对网关地址与认证来源。若仍显示个人登录，先查受管设置；不要为了测试退出原账号。
+        </p>
+        <p>
+          这里仅验证配置语法或字段映射，未实际调用
+          API。获得授权后再用不含隐私的“仅回复 OK”测试，预期返回
+          OK；请求可能计费。
+        </p>
+        <h2>04　恢复原配置</h2>
+        <p>恢复用户 settings.json 备份并关闭临时终端，重开后检查 /status。</p>
+      </article>
+      <p>
+        <a
+          href="https://kit.modbapi.com/ai-api-code-generator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >生成同协议示例</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >本地诊断错误</a
+        >
+        ·
+        <a
+          href="https://kit.modbapi.com/ai-api-cost-calculator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >估算费用</a
+        >
+        ·
+        <a
+          href="https://guide.modbapi.com/claude-sonnet-5-6.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >Claude 模型指南</a
+        >
+      </p>
+      <footer>
+        <a
+          href="https://kit.modbapi.com/ai-coding-api-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >返回工具首页</a
+        >
+        <a
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-coding-api-guide&amp;utm_content=claude-code&amp;utm_term=setup"
+          >在 ModbAPI 核对模型与定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
